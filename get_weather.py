@@ -25,7 +25,7 @@ period = datetime.date(year, 1, 1)
 # iterate through days in a year to write entries into dictionary
 while period.year < year + 1:
     period_to_str = (period.strftime('%Y-%m-%d'))
-    response = response = requests.get(f"https://api.openweathermap.org/data/3.0/onecall/day_summary?lat=49.9923181&lon=36.2310146&date={period_to_str}&appid={appid}&units=metric")
+    response = requests.get(f"https://api.openweathermap.org/data/3.0/onecall/day_summary?lat=49.9923181&lon=36.2310146&date={period_to_str}&appid={appid}&units=metric")
     try:
         data['date'].append(period_to_str)
         temp_data = response.json()['temperature']
@@ -38,7 +38,7 @@ while period.year < year + 1:
     except Exception as e:
         logger.error(f"{datetime.datetime.today()}- Something went wrong")
         logger.error(f"{datetime.datetime.today()}- {e}")
-        break
+        continue
     period += datetime.timedelta(days=1)
     time.sleep(10)
 
